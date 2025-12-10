@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treino Diário | Dark Edition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* ------------------------------------------------------------------- */
+        /* CSS: Dark Mode Simples e Sólido */
+        /* ------------------------------------------------------------------- */
+        :root {
+            --cor-fundo-principal: #121212;
+            --cor-fundo-secundario: #1e1e1e;
+            --cor-texto-claro: #f0f0f0;
+            --cor-destaque-primario: #388e3c; /* Verde Maromba */
+            --cor-destaque-secundario: #ffc107; /* Amarelo/Ouro */
+            --cor-borda: #333;
+            --cor-sombra: rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Fundo preto sólido */
+            background-color: var(--cor-fundo-principal); 
+            color: var(--cor-texto-claro);
+            min-height: 100vh;
+        }
+
+        /* Removemos o .fundo-maromba-container */
+        .header {
+            text-align: center;
+            padding: 25px 0 15px;
+            background-color: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 4px 10px var(--cor-sombra);
+            border-bottom: 3px solid var(--cor-destaque-secundario); /* Mantém a linha de destaque */
+        }
+
+        .header h1 {
+            font-size: 3em;
+            color: var(--cor-texto-claro);
+            margin: 0;
+            text-shadow: 2px 2px 4px var(--cor-sombra);
+        }
+
+        .header h2 {
+            font-size: 1.2em;
+            color: #ccc;
+            margin: 5px 0 0;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1300px;
+            margin: 30px auto;
+            background-color: rgba(30, 30, 30, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 8px 30px var(--cor-sombra);
+            min-height: 650px;
+            overflow: hidden;
+            border: 1px solid var(--cor-borda);
+        }
+
+        /* COLUNA ESQUERDA: Navegação */
+        .coluna-esquerda {
+            flex: 0 0 280px;
+            padding: 20px;
+            background-color: var(--cor-fundo-secundario);
+            border-right: 1px solid var(--cor-borda);
+        }
+
+        .coluna-esquerda h3 {
+            color: var(--cor-destaque-primario);
+            border-bottom: 2px solid var(--cor-destaque-secundario);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 1.3em;
+        }
+
+        .btn-dia {
+            width: 100%;
+            padding: 18px 15px;
+            margin-bottom: 10px;
+            border: none;
+            background-color: #2a2a2a;
+            color: var(--cor-texto-claro);
+            text-align: left;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .btn-dia:hover {
+            background-color: #383838;
+        }
+
+        .btn-dia.ativo {
+            background-color: var(--cor-destaque-primario);
+            color: black; 
+            font-weight: bold;
+            box-shadow: 0 2px 5px var(--cor-sombra);
+        }
+
+        .icon-amarelo {
+            color: var(--cor-destaque-secundario); 
+            margin-right: 10px;
+        }
+        .icon-azul {
+            color: #4db6ac; 
+            margin-right: 10px;
+        }
+
+        .btn-dia.ativo .icon-amarelo, 
+        .btn-dia.ativo .icon-azul {
+            color: var(--cor-texto-claro); 
+        }
+
+        /* COLUNA DIREITA: Visualização do Treino */
+        .coluna-direita {
+            flex-grow: 1;
+            padding: 30px;
+        }
+
+        .mensagem-default {
+            text-align: center;
+            font-size: 1.6em;
+            color: #666;
+            margin-top: 180px;
+            padding: 20px;
+            border: 2px dashed #333;
+            border-radius: 10px;
+        }
+
+        /* Detalhes do Treino */
+        .cabecalho-treino {
+            background-color: #242424; 
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 6px solid var(--cor-destaque-primario); 
+        }
+
+        .cabecalho-treino h2 {
+            color: var(--cor-destaque-primario);
+            margin-top: 0;
+            font-size: 1.8em;
+        }
+
+        .musculos-alvo {
+            font-weight: bold;
+            color: #90caf9; 
+            font-style: italic;
+        }
+
+        .duracao {
+            color: #aaa;
+            margin-top: 5px;
+            font-size: 0.9em;
+        }
+
+        /* Bloco de Exercício */
+        .exercicio-bloco {
+            padding: 20px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background-color: var(--cor-fundo-secundario);
+            box-shadow: 0 1px 3px var(--cor-sombra);
+        }
+
+        .exercicio-bloco h4 {
+            margin-top: 0;
+            color: var(--cor-texto-claro);
+            font-size: 1.4em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .musculo-focado {
+            font-weight: normal;
+            font-size: 0.8em;
+            color: #ff8a65; 
+            background-color: #3e2723;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .meta-dados {
+            font-style: italic;
+            color: #ccc;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed #444;
+            padding-bottom: 5px;
+            font-weight: 500;
+        }
+
+        /* Registro de Carga */
+        .registro-carga {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #2e2e2e; 
+            border: 1px solid #444;
+            border-radius: 6px;
+        }
+
+        .registro-carga-info {
+             display: flex;
+             align-items: center;
+             gap: 5px;
+        }
+
+        .registro-carga label {
+            font-weight: bold;
+            color: #aaa;
+        }
+
+        .carga-valor {
+            color: var(--cor-destaque-secundario); 
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-right: 5px;
+        }
+
+        .btn-editar, .btn-salvar {
+            background-color: var(--cor-destaque-primario);
+            color: var(--cor-fundo-principal); 
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-size: 0.9em;
+            white-space: nowrap; 
+        }
+
+        .btn-editar:hover, .btn-salvar:hover {
+            background-color: #2e7d32;
+        }
+
+        .campo-edicao {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .campo-edicao input[type="number"] {
+            width: 70px;
+            padding: 8px;
+            border: 1px solid #555;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 1em;
+            background-color: #121212;
+            color: var(--cor-texto-claro);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Treino Diário</h1>
+        <h2>Dark Edition: Seu plano de treino semanal</h2>
+    </header>
+
+    <main class="container">
+        <section class="coluna-esquerda">
+            <h3><i class="fas fa-calendar-alt"></i> Selecione o Dia</h3>
+            <div class="lista-dias">
+                <button class="btn-dia" data-dia="segunda">
+                    <i class="fas fa-dumbbell icon-amarelo"></i> Segunda
+                </button>
+                <button class="btn-dia" data-dia="terca">
+                    <i class="fas fa-dumbbell icon-amarelo"></i> Terça
+                </button>
+                <button class="btn-dia" data-dia="quarta">
+                    <i class="fas fa-dumbbell icon-amarelo"></i> Quarta
+                </button>
+                <button class="btn-dia" data-dia="quinta">
+                    <i class="fas fa-dumbbell icon-amarelo"></i> Quinta
+                </button>
+                <button class="btn-dia" data-dia="sexta">
+                    <i class="fas fa-dumbbell icon-amarelo"></i> Sexta
+                </button>
+            </div>
+        </section>
+
+        <section class="coluna-direita" id="visualizacao-treino">
+            <p class="mensagem-default">Selecione um dia para visualizar o treino</p>
+        </section>
+    </main>
+
+    <script>
+        /* ------------------------------------------------------------------- */
+        /* JavaScript: Lógica de Interatividade (Seu Treino - INTACTO) */
+        /* ------------------------------------------------------------------- */
+        document.addEventListener('DOMContentLoaded', () => {
+            const listaDias = document.querySelector('.lista-dias');
+            const visualizacaoTreino = document.getElementById('visualizacao-treino');
+            
+            // SEUS DADOS DE TREINO
+            const treinos = {
+                segunda: {
+                    titulo: "Segunda - Push",
+                    musculos: "(Peito / Ombro / Tríceps)",
+                    duracao: "~ 45 min",
+                    exercicios: [
+                        { nome: "Supino reto", foco: "Peito", series: "4", reps: "8", descanso: "45s - 1min", carga_padrao: 2 },
+                        { nome: "Desenvolvimento com halter", foco: "Ombro", series: "3", reps: "10", descanso: "45s - 1min", carga_padrao: 6 },
+                        { nome: "Crucifixo máquina ou cabo", foco: "Peito", series: "3", reps: "12", descanso: "45s - 1min", carga_padrao: 20 },
+                        { nome: "Tríceps corda ou banco", foco: "Tríceps", series: "3", reps: "10", descanso: "45s - 1min", carga_padrao: 20 }
+                    ]
+                },
+                terca: {
+                    titulo: "Terça - Pull",
+                    musculos: "(Costas / Bíceps)",
+                    duracao: "~ 45-50 min",
+                    exercicios: [
+                        { nome: "Puxada frente (pegada aberta)", foco: "Costas", series: "4", reps: "10", descanso: "45s - 1min", carga_padrao: 25 },
+                        { nome: "Remada curvada", foco: "Costas", series: "3", reps: "8-10", descanso: "45s - 1min", carga_padrao: 32 },
+                        { nome: "Rosca direta barra", foco: "Bíceps", series: "3", reps: "10", descanso: "45s - 1min", carga_padrao: 0 },
+                        { nome: "Rosca alternada", foco: "Bíceps", series: "3", reps: "12", descanso: "45s - 1min", carga_padrao: 5 },
+                        { nome: "Face pull", foco: "Costas", series: "3", reps: "12", descanso: "45s - 1min", carga_padrao: 20 }
+                    ]
+                },
+                quarta: {
+                    titulo: "Quarta - Pernas",
+                    musculos: "(Pernas / Panturrilha)",
+                    duracao: "~ 50 min",
+                    exercicios: [
+                        { nome: "Leg press", foco: "Pernas", series: "3", reps: "10", descanso: "45s - 1min", carga_padrao: 30 },
+                        { nome: "Mesa flexora", foco: "Pernas", series: "3", reps: "12", descanso: "45s - 1min", carga_padrao: 20 },
+                        { nome: "Panturrilha em pé", foco: "Panturrilha", series: "3", reps: "15", descanso: "45s - 1min", carga_padrao: 15 },
+                        { nome: "Agachamento livre", foco: "Pernas", series: "4", reps: "8", descanso: "45s - 1min", carga_padrao: 10 }
+                    ]
+                },
+                quinta: {
+                    titulo: "Quinta - Push 2",
+                    musculos: "(Variações + Intensidade)",
+                    duracao: "~ 45-50 min",
+                    exercicios: [
+                        { nome: "Tríceps testa", foco: "Tríceps", series: "3", reps: "10", descanso: "45s - 1min", carga_padrao: 0 },
+                        { nome: "Supino inclinado", foco: "Peito", series: "4", reps: "10", descanso: "45s - 1min", carga_padrao: 0 },
+                        { nome: "Arnold Press", foco: "Ombro", series: "3", reps: "8", descanso: "45s - 1min", carga_padrao: 0 },
+                        { nome: "Elevação lateral", foco: "Ombro", series: "3", reps: "12", descanso: "45s - 1min", carga_padrao: 0 }
+                    ]
+                },
+                sexta: {
+                    titulo: "Sexta - Pull 2",
+                    musculos: "(Variações + Foco em Detalhe)",
+                    duracao: "~ 45 min",
+                    exercicios: [
+                        { nome: "Remada baixa", foco: "Costas", series: "4", reps: "10", descanso: "45s - 1min", carga_padrao: 20 },
+                        { nome: "Rosca martelo", foco: "Bíceps", series: "3", reps: "10", descanso: "45s - 1min", carga_padrao: 5 },
+                        { nome: "Rosca concentrada", foco: "Bíceps", series: "3", reps: "12", descanso: "45s - 1min", carga_padrao: 4 },
+                        { nome: "Puxada neutra", foco: "Costas", series: "3", reps: "máximo", descanso: "45s - 1min", carga_padrao: 25 },
+                        { nome: "Face pull", foco: "Costas", series: "3", reps: "12", descanso: "45s - 1min", carga_padrao: 20 }
+                    ]
+                }
+            };
+
+            const carregarTreino = (dia) => {
+                const treino = treinos[dia];
+                if (!treino) {
+                    visualizacaoTreino.innerHTML = '<p class="mensagem-default">Treino não cadastrado para este dia.</p>';
+                    return;
+                }
+
+                const htmlExercicios = treino.exercicios.map((ex, index) => {
+                    const cargaSalva = localStorage.getItem(`carga_${dia}_${index}`) || ex.carga_padrao;
+
+                    return `
+                        <div class="exercicio-bloco" data-id="${index}">
+                            <h4>${ex.nome} <span class="musculo-focado">(${ex.foco})</span></h4>
+                            <p class="meta-dados">Séries: ${ex.series} | Reps: ${ex.reps}</p>
+                            <div class="registro-carga">
+                                <div class="registro-carga-info">
+                                    <label>Carga Padrão:</label>
+                                    <span class="carga-valor" data-valor="${cargaSalva}">${cargaSalva} kg</span>
+                                </div>
+                                <button class="btn-editar"><i class="fas fa-edit"></i> Editar</button>
+                            </div>
+                            <div class="detalhes" style="margin-top: 10px;">
+                                <p>Descanso: ${ex.descanso}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                visualizacaoTreino.innerHTML = `
+                    <div class="cabecalho-treino">
+                        <h2>${treino.titulo}</h2>
+                        <p class="musculos-alvo">${treino.musculos}</p>
+                        <p class="duracao"><i class="far fa-clock"></i> ${treino.duracao}</p>
+                    </div>
+                    ${htmlExercicios}
+                `;
+            };
+
+            // Event listener para os botões de dia
+            listaDias.addEventListener('click', (e) => {
+                const btn = e.target.closest('.btn-dia');
+                if (btn) {
+                    document.querySelectorAll('.btn-dia').forEach(b => b.classList.remove('ativo'));
+                    btn.classList.add('ativo');
+                    carregarTreino(btn.dataset.dia);
+                }
+            });
+
+            // Event listener para Edição/Salvamento de Carga
+            visualizacaoTreino.addEventListener('click', (e) => {
+                const btnEditar = e.target.closest('.btn-editar');
+                const btnSalvar = e.target.closest('.btn-salvar');
+
+                const diaAtual = document.querySelector('.btn-dia.ativo')?.dataset.dia;
+                if (!diaAtual) return; 
+
+                if (btnEditar) {
+                    const registroCarga = btnEditar.closest('.registro-carga');
+                    const cargaValorSpan = registroCarga.querySelector('.carga-valor');
+                    const exercicioBloco = btnEditar.closest('.exercicio-bloco');
+                    const valorAtual = cargaValorSpan.dataset.valor;
+
+                    // Estrutura de edição
+                    registroCarga.innerHTML = `
+                        <label>Carga Padrão:</label>
+                        <div class="campo-edicao">
+                            <input type="number" min="0" value="${valorAtual}" class="input-carga"> kg
+                            <button class="btn-salvar" data-ex-id="${exercicioBloco.dataset.id}">
+                                <i class="fas fa-save"></i> Salvar
+                            </button>
+                        </div>
+                    `;
+                } 
+                
+                if (btnSalvar) {
+                    const registroCarga = btnSalvar.closest('.registro-carga');
+                    const inputCarga = registroCarga.querySelector('.input-carga');
+                    const novoValor = parseFloat(inputCarga.value);
+                    const exId = btnSalvar.dataset.exId;
+
+                    if (isNaN(novoValor) || novoValor < 0) {
+                        alert("Por favor, insira uma carga válida.");
+                        return;
+                    }
+
+                    // Salva no LocalStorage
+                    localStorage.setItem(`carga_${diaAtual}_${exId}`, novoValor);
+                    
+                    // Reverte para o estado de visualização
+                    registroCarga.innerHTML = `
+                        <div class="registro-carga-info">
+                            <label>Carga Padrão:</label>
+                            <span class="carga-valor" data-valor="${novoValor}">${novoValor} kg</span>
+                        </div>
+                        <button class="btn-editar"><i class="fas fa-edit"></i> Editar</button>
+                    `;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
