@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Treino Diário | Dark Edition</title>
+    <title>Treino Diário | Dark Edition - Mobile Ready</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     
     <style>
@@ -24,19 +24,17 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
             padding: 0;
-            /* Fundo preto sólido */
             background-color: var(--cor-fundo-principal); 
             color: var(--cor-texto-claro);
             min-height: 100vh;
         }
 
-        /* Removemos o .fundo-maromba-container */
         .header {
             text-align: center;
             padding: 25px 0 15px;
             background-color: rgba(0, 0, 0, 0.8);
             box-shadow: 0 4px 10px var(--cor-sombra);
-            border-bottom: 3px solid var(--cor-destaque-secundario); /* Mantém a linha de destaque */
+            border-bottom: 3px solid var(--cor-destaque-secundario);
         }
 
         .header h1 {
@@ -135,7 +133,7 @@
             border-radius: 10px;
         }
 
-        /* Detalhes do Treino */
+        /* Detalhes do Treino (Cores e Blocos) */
         .cabecalho-treino {
             background-color: #242424; 
             padding: 20px;
@@ -162,7 +160,6 @@
             font-size: 0.9em;
         }
 
-        /* Bloco de Exercício */
         .exercicio-bloco {
             padding: 20px;
             border: 1px solid #333;
@@ -261,6 +258,58 @@
             background-color: #121212;
             color: var(--cor-texto-claro);
         }
+        
+        /* ------------------------------------------------------------------- */
+        /* MEDIA QUERIES (Responsividade para Celular) */
+        /* ------------------------------------------------------------------- */
+        @media (max-width: 768px) {
+            
+            .header h1 {
+                font-size: 2em; /* Reduz o tamanho do título */
+            }
+            
+            .container {
+                flex-direction: column; /* Transforma as colunas em uma pilha vertical */
+                margin: 0; /* Remove margens laterais */
+                border-radius: 0;
+                box-shadow: none;
+            }
+            
+            .coluna-esquerda {
+                flex: 1 1 100%; /* Ocupa a largura total */
+                border-right: none;
+                border-bottom: 1px solid var(--cor-borda);
+                padding: 15px;
+            }
+            
+            .coluna-direita {
+                flex: 1 1 100%; /* Ocupa a largura total */
+                padding: 15px;
+            }
+            
+            .btn-dia {
+                padding: 14px 10px; /* Reduz o padding dos botões de dia */
+                font-size: 1em;
+            }
+            
+            .mensagem-default {
+                margin-top: 50px; /* Ajusta a margem do texto padrão */
+                font-size: 1.2em;
+            }
+            
+            /* Ajusta o campo de carga para telas menores */
+            .registro-carga {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .registro-carga-info, .campo-edicao {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
     </style>
 </head>
 <body>
